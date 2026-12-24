@@ -1,3 +1,5 @@
+import java.util.Scanner;
+
 //Course: Java Programming Essentials by Edureka
 
 public class Main {
@@ -34,9 +36,22 @@ public class Main {
         {
             int delta = 18 - Age;
             System.out.printf("You are not elligible to vote. You need to wait for %s years.", delta);
+            System.out.println("");
         }
 
         //Else if's and switch cases are exactly the same as C#
         //Loops, whiles, fors, and do-whiles are also the same
+
+        //Handling user input
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter your new age: ");
+        int newAge = sc.nextInt();
+
+        System.out.println("Your new age is: " + newAge);
     }
 }
+
+//Classes
+/* Java Allows multiple classes in a single file, but only one of the classes can be public,
+usually the initializing class. */
