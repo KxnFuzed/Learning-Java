@@ -6,13 +6,29 @@ public class Main {
 
    static HashMap<String, String> Students = new HashMap<String, String>();
 
+   //Initialize course class for OOP over 3 attributes, so it remains usable as a Hashmap.
+    static class Course{
+        String courseId;
+        String courseName;
+        int maxCapacity;
+
+        public Course (String courseId, String courseName, int maxCapacity)
+        {
+            this.courseId = courseId;
+            this.courseName = courseName;
+            this.maxCapacity = maxCapacity;
+        }
+    }
+    //Initialize hashmap for courses
+    static HashMap<String, Course> courses = new HashMap<>();
+
+
     public static void main(String[] args) {
 
         String role = "Administrator";
 
         Scanner scanner = new Scanner(System.in);
-        int choice = 0;
-
+        int choice;
         do {
             System.out.println("\n====== Student Control Panel ======");
             System.out.println("Welcome back, " + role);
@@ -38,7 +54,6 @@ public class Main {
 
             switch(choice){
                 case 1:
-                    //Initialize variables
                     String studentId;
                     String studentName;
 
@@ -49,6 +64,23 @@ public class Main {
                     studentName = scanner.nextLine();
 
                     Students.put(studentId,studentName);
+                    break;
+                case 2:
+                    String courseId;
+                    String courseName;
+                    int maxCapacity;
+
+                    System.out.println("Enter the course's id: ");
+                    courseId = scanner.nextLine();
+
+                    System.out.println("Enter the course's name: ");
+                    courseName = scanner.nextLine();
+
+                    System.out.println("Enter the maximum capacity for the course: ");
+                    maxCapacity = scanner.nextInt();
+
+                    Course course = new Course(courseId, courseName, maxCapacity);
+                    courses.put(courseId, course);
                     break;
                 case 5:
                     System.out.println(Students);
